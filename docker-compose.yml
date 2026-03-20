@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cnhs_lms_app
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+      - composer_vendor:/var/www/html/vendor
+      - npm_node_modules:/var/www/html/node_modules
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/database/database.sqlite
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      QUEUE_CONNECTION: database
+    command: ["/usr/local/bin/dev-entrypoint", "serve"]
+
+  vite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cnhs_lms_vite
+    working_dir: /var/www/html
+    depends_on:
+      - app
+    volumes:
+      - ./:/var/www/html
+      - composer_vendor:/var/www/html/vendor
+      - npm_node_modules:/var/www/html/node_modules
+    ports:
+      - "5173:5173"
+    command: ["sh", "-lc", "while [ ! -f /var/www/html/vendor/autoload.php ] || [ ! -d /var/www/html/node_modules ]; do sleep 2; done; /usr/local/bin/dev-entrypoint vite"]
+
+volumes:
+  composer_vendor:
+  npm_node_modules:
