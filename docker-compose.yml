@@ -36,7 +36,7 @@ services:
       - npm_node_modules:/var/www/html/node_modules
     ports:
       - "5173:5173"
-    command: ["sh", "-lc", "while [ ! -f /var/www/html/vendor/autoload.php ] || [ ! -d /var/www/html/node_modules ]; do sleep 2; done; /usr/local/bin/dev-entrypoint vite"]
+    command: ["sh", "-lc", "while [ ! -f /var/www/html/vendor/autoload.php ] || [ ! -x /var/www/html/node_modules/.bin/vite ]; do sleep 2; done; /usr/local/bin/dev-entrypoint vite"]
 
 volumes:
   composer_vendor:

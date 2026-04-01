@@ -27,6 +27,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->brandname('CNHS-Learning Management System')
             ->login()
             ->colors([
                 'primary' => Color::Amber,
