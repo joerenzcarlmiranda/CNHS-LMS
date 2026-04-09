@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\StudentResource\Schemas;
 
+use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -14,6 +15,11 @@ class StudentInfolist
             ->components([
                 Section::make('Student Account')
                     ->schema([
+                        ImageEntry::make('avatar')
+                            ->label('Photo')
+                            ->disk('public')
+                            ->circular()
+                            ->columnSpanFull(),
                         TextEntry::make('name')
                             ->label('Student'),
                         TextEntry::make('email')

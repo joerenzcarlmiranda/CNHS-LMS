@@ -7,6 +7,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -19,6 +20,11 @@ class TeachersTable
         return $table
             ->defaultSort('name')
             ->columns([
+                ImageColumn::make('avatar')
+                    ->label('Photo')
+                    ->disk('public')
+                    ->circular()
+                    ->defaultImageUrl(asset('images/default_avatar.webp')),
                 TextColumn::make('teacherProfile.employee_number')
                     ->label('Employee No.')
                     ->searchable()
@@ -29,13 +35,16 @@ class TeachersTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('teacherProfile.department')
+                    ->label('Department')
                     ->badge()
                     ->searchable()
                     ->toggleable(),
                 TextColumn::make('teacherProfile.specialization')
+                    ->label('Specialization')
                     ->searchable()
                     ->toggleable(),
                 TextColumn::make('teacherProfile.sex')
+                    ->label('Gender')
                     ->badge()
                     ->sortable(),
                 TextColumn::make('teacherProfile.contact_number')

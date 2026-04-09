@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Teachers\Schemas;
 
 use App\Enums\UserRole;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -25,6 +26,15 @@ class TeacherForm
                     ->schema([
                         Hidden::make('role')
                             ->default(UserRole::TEACHER->value),
+                        FileUpload::make('avatar')
+                            ->label('Photo')
+                            ->avatar()
+                            ->imageEditor()
+                            ->circleCropper()
+                            ->disk('public')
+                            ->directory('avatars/teachers')
+                            ->visibility('public')
+                            ->columnSpanFull(),
                         Hidden::make('name')
                             ->dehydrateStateUsing(fn (Get $get): string => static::buildFullName(
                                 $get('teacherProfile.first_name'),

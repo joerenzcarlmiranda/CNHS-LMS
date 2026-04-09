@@ -7,6 +7,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Actions\BulkActionGroup;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -19,6 +20,11 @@ class StudentsTable
         return $table
             ->defaultSort('name')
             ->columns([
+                ImageColumn::make('avatar')
+                    ->label('Photo')
+                    ->disk('public')
+                    ->circular()
+                    ->defaultImageUrl(asset('images/default_avatar.webp')),
                 TextColumn::make('studentProfile.lrn')
                     ->label('LRN')
                     ->searchable()
